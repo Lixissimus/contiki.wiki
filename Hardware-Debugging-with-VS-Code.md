@@ -18,7 +18,12 @@ which is fine, because nothing is connected yet.
 
 ## VS Code config
 If you work in your own repo, copy the whole `.vscode` folder into your project root. It should at least contain `launch.json` and `tasks.json`. Open `launch.json` and find the `Debug gdb` section. Modify `executable` and `autorun` to point to the binary that you will debug. Keep the `.elf` extension. `${fileBasenameNoExtension}` will be replaced with the file that is currently open when you start debugging. You can also hardcode a filename here. 
-In case you don't need all the login configs, you can delete as many as you want. Restart VS Code, or just reload the window (`View > Command Palette...` type `Reload Window`).
+In case you don't need all the login configs, you can delete as many as you want. 
+Install the following VS Code plugins by clicking the `Extensions` button in the left sidebar:
+- `C/C++` by Microsoft
+- `Native Debug` by webfreak
+
+Restart VS Code, or just reload the window (`View > Command Palette...` type `Reload Window`).
 
 ## Prepare Contiki
 To make Contiki debuggable, we need to change some settings. We need to disable the watchdog to prevent it from restarting Contiki when we stopped at a breakpoint. Furthermore, we need to compile the whole system with -O0 to not mess up the binary <-> line mapping. Finally we need to set `LPM_CONF_ENABLE 0`. 
@@ -54,3 +59,14 @@ Waiting for GDB connection...
 
 ## Start debugging
 Go back to VS Code, select the debug icon in the left sidebar (`Ctrl+Shift+D`). In the dropdown, select `Debug gdb`, which is the config that we defined in `launch.json`. Click the green play button to start debugging. VS Code will connect to the GDB Server, restart the mote and stop in `main` in `platform/openmote-cc2538/contiki-main.c`.
+
+## Gotchas
+- You can only set breakpoints if the debugger is paused, e.g. before debugging, or when you paused on a previously set breakpoint. You cannot set breakpoints while the code is running.
+- Breakpoints will be marked as `unverified`, once the program started and become gray. However, this is not an issue. 
+- Inspecting large arrays doesn't work very well.
+- Following pointers also does not work. 
+- Restarting the mote will break the code mapping, you need to re-upload the code afterwards.
+
+## Something's wrong?
+If you will not end up in main when starting debugging and you see `paused on exception` in the left sidebar, stop debugging by clicking the red icon in the debug controls, disconnect and reconnect the USB debugger, restart the GDB Server (it will stop when you disconnect the USB Debugger, keep that in mind.. ;) ) and restart debugging. If it still doesn't work, repeat the previous steps and also re-upload the code to the mote. If it still doesn't work, you might have missed something from the Preparing Contiki section. 
+The steps from above are normally the ones that help, if something is not working. ;)
