@@ -28,8 +28,8 @@ Restart VS Code, or just reload the window (`View > Command Palette...` type `Re
 ## Prepare Contiki
 To make Contiki debuggable, we need to change some settings. We need to disable the watchdog to prevent it from restarting Contiki when we stopped at a breakpoint. Furthermore, we need to compile the whole system with -O0 to not mess up the binary <-> line mapping. Finally we need to set `LPM_CONF_ENABLE 0`. 
 To get all those modification, copy the following files from this repo:
-`platform/openmote-cc2538/contiki-conf.h` -> watchdog and lpm config
-`cpu/cc2538/Makefile.cc2538` -> compiler optimizations
+- `platform/openmote-cc2538/contiki-conf.h` -> watchdog and lpm config
+- `cpu/cc2538/Makefile.cc2538` -> compiler optimizations
 
 Go to your project's project-conf and set `#define DEBUG_CONF`, also set `DEBUG_CONF=1` in your project's Makefile. Somehow both of that is neccessary. (???)
 
