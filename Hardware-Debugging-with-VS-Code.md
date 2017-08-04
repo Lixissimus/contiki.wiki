@@ -31,7 +31,7 @@ To get all those modification, copy the following files from this repo:
 - `platform/openmote-cc2538/contiki-conf.h` -> watchdog and lpm config
 - `cpu/cc2538/Makefile.cc2538` -> compiler optimizations
 
-Go to your project's project-conf and set `#define DEBUG_CONF`, also set `DEBUG_CONF=1` in your project's Makefile. Somehow both of that is neccessary. (???)
+Go to your project's project-conf and set `#define DEBUG_CONF`, also set `DEBUG_CONF=1` in your project's Makefile. Somehow both is neccessary. (???)
 
 ## Compile
 Go to your project directory and run `make clean`. This is neccessary to remove all binaries that were compiled without -O0. Afterwards just run `make`. 
